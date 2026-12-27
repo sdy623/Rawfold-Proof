@@ -1,0 +1,6 @@
+/out/
+*.pdb
+*.lib
+*.dll
+*.so*
+*.o

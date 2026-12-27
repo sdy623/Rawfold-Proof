@@ -1,0 +1,33 @@
+cmake_minimum_required(VERSION 3.18)
+project(rawfold VERSION 0.1.0 LANGUAGES C CXX)
+include(GNUInstallDirs)
+include(CTest)
+
+# For Windows x64 use tools/windows.py (Zig/MinGW + fixed Build 18 inputs).
+find_package(Threads REQUIRED)
+find_package(ZLIB 1.2.9 REQUIRED)
+find_package(OpenSSL REQUIRED COMPONENTS Crypto)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(JXL REQUIRED IMPORTED_TARGET libjxl>=0.7 libjxl_threads>=0.7)
+
+add_library(rawfold SHARED src/rawfold.cpp)
+target_compile_features(rawfold PRIVATE cxx_std_20)
+target_compile_definitions(rawfold PRIVATE RAWFOLD_BUILD)
+set_target_properties(rawfold PROPERTIES VERSION ${PROJECT_VERSION} SOVERSION 1
+    CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
+target_include_directories(rawfold PUBLIC include PRIVATE src/build18/flz)
+target_link_libraries(rawfold PRIVATE ZLIB::ZLIB OpenSSL::Crypto Threads::Threads PkgConfig::JXL)
+install(TARGETS rawfold LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
+install(FILES include/rawfold.h include/rawfold_probe.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+
+if(BUILD_TESTING)
+  add_executable(viewer_hint examples/viewer_hint.c)
+  target_include_directories(viewer_hint PRIVATE include)
+  add_executable(restore_check examples/restore_check.c)
+  target_link_libraries(restore_check PRIVATE rawfold)
+  add_executable(probe_test tests/probe.c)
+  target_include_directories(probe_test PRIVATE include)
+  add_test(NAME footer COMMAND probe_test)
+  find_package(Python3 3.10 COMPONENTS Interpreter REQUIRED)
+  add_test(NAME negative COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/interop.py $<TARGET_FILE:rawfold>)
+endif()

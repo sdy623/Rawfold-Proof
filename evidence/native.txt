@@ -1,0 +1,30 @@
+Windows x64 / Zig 0.13.0 / Build 18 CLI VNNI
+PASS: tail probe, legacy, RARC1/2, short and shifted inputs
+CR2C: read-only archive candidate
+JPEG preview: 1479342 bytes
+role 0: 25965009 bytes
+PASS: input limits, malformed data, invalid profiles, names and sidecars.
+PASS: historical CR2C, raw=25965009, original compared=True
+PASS: input limits, malformed data, invalid profiles, names and sidecars.
+PASS: RPU771.CR2 standard JPEG raw=25965009 archive=19974723 preview=1342634 sides=2 cli=True two_way=True cmp=PASS SHA256=ec069b178b9383d80c72f8cdc1b79bd54ca451e7c20793b109d8ad73bef6bdf6
+PASS: input limits, malformed data, invalid profiles, names and sidecars.
+PASS: RPU4543.CR3 high JPEG raw=16351073 archive=14999937 preview=1504932 sides=0 cli=True two_way=True cmp=PASS SHA256=1b3efe0664a28a0decb53e225cbfecdbc0dd27d85abdc4683fc2a4add5129b4d
+PASS: RPU4515.CR3 high JPEG raw=31606200 archive=28536791 preview=1503417 sides=0 cli=True two_way=True cmp=PASS SHA256=89bd55532b0cceb5efa360e97827ba35c2076bce0de4675f3a4413a883dac880
+PASS: input limits, malformed data, invalid profiles, names and sidecars.
+PASS: RPU6587.CR3 standard HEIC raw=14606994 archive=13898606 preview=6059730 sides=2 cli=True two_way=True cmp=PASS SHA256=df33cf394573645ce03dea1b2e9f0b5cc2b7734e9e3391ee7114151414cf2812
+PASS: RPU7881.CR3 standard HEIC raw=54439072 archive=51409650 preview=10548955 sides=2 cli=True two_way=True cmp=PASS SHA256=d6e6aa3b493ea8936dff0efb0cc17c87471437e7317bce37c8c82ba08b9cab7b
+PASS: input limits, malformed data, invalid profiles, names and sidecars.
+PASS: RPU1312.ARW standard JPEG raw=43319296 archive=30910601 preview=581688 sides=2 cli=True two_way=True cmp=PASS SHA256=f067629e2b36706e8173e37f3e6e903b4501d97f51ce7ceb43e9d71da929aa54
+PASS: RPU1976.NEF standard JPEG raw=21463323 archive=18519231 preview=1873049 sides=2 cli=True two_way=True cmp=PASS SHA256=35ed038a1a55988b62fa29eb27f9c1f6088b79de10ff2f447861b1accdb0a317
+
+Linux x86-64 / Ubuntu 24.04 WSL 2 / GCC 13.3.0 / libjxl 0.7.0
+1/2 Test #1: footer ...........................   Passed    0.02 sec
+2/2 Test #2: negative .........................   Passed    0.19 sec
+100% tests passed, 0 tests failed out of 2
+PASS: input limits, malformed data, invalid profiles, names and sidecars.
+PASS: historical CR2C, raw=25965009, original compared=True
+PASS: RPU771.CR2 standard JPEG raw=25965009 archive=19974723 preview=1342634 sides=2 cli=False two_way=False cmp=PASS SHA256=ec069b178b9383d80c72f8cdc1b79bd54ca451e7c20793b109d8ad73bef6bdf6
+PASS: RPU4543.CR3 standard JPEG raw=16351073 archive=15384054 preview=1504932 sides=2 cli=False two_way=False cmp=PASS SHA256=1b3efe0664a28a0decb53e225cbfecdbc0dd27d85abdc4683fc2a4add5129b4d
+PASS: RPU6587.CR3 standard HEIC raw=14606994 archive=13898606 preview=6059730 sides=2 cli=False two_way=False cmp=PASS SHA256=df33cf394573645ce03dea1b2e9f0b5cc2b7734e9e3391ee7114151414cf2812
+PASS: RPU1976.NEF standard JPEG raw=21463323 archive=18519231 preview=1873049 sides=2 cli=False two_way=False cmp=PASS SHA256=35ed038a1a55988b62fa29eb27f9c1f6088b79de10ff2f447861b1accdb0a317
+PASS: RPU1312.ARW standard JPEG raw=43319296 archive=30910601 preview=581688 sides=2 cli=False two_way=False cmp=PASS SHA256=f067629e2b36706e8173e37f3e6e903b4501d97f51ce7ceb43e9d71da929aa54

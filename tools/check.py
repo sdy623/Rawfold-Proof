@@ -72,8 +72,9 @@ def formal(out):
 
 def crosscheck(raw, zig):
     raw = raw.resolve(strict=True)
-    require(capture("git", "-C", raw, "rev-parse", "HEAD") == PIN, "Expected the pinned Rawfold commit")
     scopes = ["lab/src", "flz/include", "flz/src", "third_party/zlib-1.3.1"]
+    # README-only changes must not invalidate an otherwise identical reference.
+    capture("git", "-C", raw, "diff", "--quiet", PIN, "HEAD", "--", *scopes)
     require(not capture("git", "--no-optional-locks", "-C", raw, "status", "--porcelain", "--", *scopes),
             "Use a clean reference checkout")
     zver = capture(zig, "version")

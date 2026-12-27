@@ -1,8 +1,14 @@
-# Rawfold Proof
+# Rawfold Proof · librawfold
 
-**Can a predictive RAW compressor return every byte, including the bits a camera viewer ignores?** This is a standalone Lean 4 library and a six-page technical report for [Rawfold v0.1.0 Build 18](https://github.com/sdy623/Rawfold/tree/7ffa56d024bfe6cde6435dc77a0d953f8e634fb2). It is not the desktop application or an alternative archive reader.
+**Can a predictive RAW compressor return every byte, including the bits a camera viewer ignores?** This repository pairs a standalone Lean 4 proof library and a six-page technical report with a native archive and restore library for [Rawfold v0.1.0 Build 18](https://github.com/sdy623/Rawfold/tree/7ffa56d024bfe6cde6435dc77a0d953f8e634fb2). The native library reads real Build 18 and historical archives without Qt, Python or the desktop program.
 
 [Paper · English](paper/rawfold-proof.pdf) · [中文论文](paper/rawfold-proof-zh.pdf) · [中文说明](README.zh-CN.md) · [Implementation map](CORRESPONDENCE.md) · [Reproduction log](evidence/check.txt)
+
+## Choose an entry point
+
+- **Mathematics:** [Lean declarations](Audit.lean), [proof dependencies](evidence/axioms.txt) and the two papers above. No native build required.
+- **Archive and restore:** [librawfold](librawfold/README.md) exposes a C API over the Build 18 C++ codec. [Build and interoperability results](librawfold/TESTING.md) cover Windows x64 and Linux x86-64. Lean is not a runtime dependency.
+- **Image viewers:** start with the [124-byte read-only probe](librawfold/VIEWERS.md). Keep existing JPEG/HEIC rendering; avoid metadata writes into archive files. No codec linking is needed for this first step.
 
 ## The central result
 
@@ -41,7 +47,7 @@ Alternatively, with Python 3.10+, run `python tools/check.py`. It builds the lib
 
 ### Optional: differential test against the production headers
 
-Use a clean separate checkout of the [pinned source](https://github.com/sdy623/Rawfold/commit/7ffa56d024bfe6cde6435dc77a0d953f8e634fb2), Git and Zig 0.13.0. Do not switch an active working tree. The harness neither downloads sources nor writes to the reference checkout.
+Use a separate checkout with unchanged codec sources from the [pinned source](https://github.com/sdy623/Rawfold/commit/7ffa56d024bfe6cde6435dc77a0d953f8e634fb2), Git and Zig 0.13.0. Do not switch an active working tree. The harness neither downloads sources nor writes to the reference checkout.
 
 ```sh
 python tools/check.py --rawfold ../Rawfold --zig zig
@@ -60,4 +66,4 @@ typst compile --root . paper/zh.typ paper/rawfold-proof-zh.pdf
 
 ## License
 
-Original proof sources, test adapter and report: [GPL-3.0-only](LICENSE). The cited publications, external tools, fonts and reference implementation retain their own terms.
+Original proof sources, native adapter and report: [GPL-3.0-only](LICENSE). The cited publications, external tools, fonts and reference implementation retain their own terms.

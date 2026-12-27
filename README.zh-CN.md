@@ -1,8 +1,14 @@
-# Rawfold 可逆性证明库
+# Rawfold 可逆性证明库与 librawfold
 
-**能否保证压缩前后的 RAW 文件连最后一位都相同？** 这个独立仓库把 [Rawfold v0.1.0 Build 18](https://github.com/sdy623/Rawfold/tree/7ffa56d024bfe6cde6435dc77a0d953f8e634fb2) 的关键压缩步骤写成 Lean 4 函数，并证明其逆操作。这里是可复查的数学模型和技术论文，不是桌面应用，也不能代替 Rawfold 打开归档。
+**能否保证压缩前后的 RAW 文件连最后一位都相同？** 这个独立仓库把 [Rawfold v0.1.0 Build 18](https://github.com/sdy623/Rawfold/tree/7ffa56d024bfe6cde6435dc77a0d953f8e634fb2) 的关键压缩步骤写成 Lean 4 函数，并证明其逆操作。同一仓库还提供独立的原生归档和还原库，可直接读取 Build 18 及历史归档，不需要桌面应用。
 
 [English](README.md) · [中文论文](paper/rawfold-proof-zh.pdf) · [English paper](paper/rawfold-proof.pdf) · [实现对应表](CORRESPONDENCE.md) · [复现记录](evidence/check.txt)
+
+## 从哪里开始
+
+- **验证数学证明：** 查看 [Lean 定理](Audit.lean)、[证明依赖](evidence/axioms.txt)和中英文论文。无需编译原生库。
+- **开发归档工具：** [librawfold](librawfold/README.md) 将 Build 18 的实际编解码器封装成 C 接口。已有 [Windows x64 与 Linux x86-64 验证记录](librawfold/TESTING.md)。运行时不用 Lean、Qt 或 Python。
+- **接入图片查看器：** 从[文件末尾 124 字节的只读识别](librawfold/VIEWERS.md)开始。沿用现有 JPEG/HEIC 显示逻辑，避免向归档内部回写元数据；这一步不需要链接编解码库。
 
 ## 最核心的结论
 
@@ -60,4 +66,4 @@ typst compile --root . paper/zh.typ paper/rawfold-proof-zh.pdf
 
 ## 许可
 
-本库原创证明、测试适配器及报告采用 [GPL-3.0-only](LICENSE)。引用的论文、字体、外部工具和参考实现保留各自许可。
+本库原创证明、原生接口、测试适配器及报告采用 [GPL-3.0-only](LICENSE)。引用的论文、字体、外部工具和参考实现保留各自许可。
