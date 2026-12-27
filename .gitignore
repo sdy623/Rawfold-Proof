@@ -1,0 +1,10 @@
+/.lake/
+/build/
+/runs/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.exe
+*.obj
+*.temp

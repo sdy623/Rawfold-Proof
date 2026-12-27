@@ -1,0 +1,6 @@
+PASS: Lean 4.24.0, 14 library modules + root, built without warnings.
+PASS: 75 public theorems; dependencies contained in: Classical.choice, Quot.sound, propext.
+PASS: 18 executable boundary checks (separate from proofs).
+Reference: Rawfold v0.1.0 Build 18 7ffa56d024bfe6cde6435dc77a0d953f8e634fb2; Zig 0.13.0.
+PASS: C++ vs Lean: 32984 rows. Binary/adaptive/LL/detail/Rice/token/Huffman/SOF3/chunk = [67, 3, 1, 1, 128, 32767, 15, 1, 1]
+PASS: deliberately wrong terminal byte rejected at row 1.

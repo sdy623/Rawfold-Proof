@@ -1,0 +1,6 @@
+name = "rawfoldproof"
+version = "0.1.0"
+defaultTargets = ["Rawfold"]
+
+[[lean_lib]]
+name = "Rawfold"
